@@ -154,9 +154,20 @@ class KeyGenerator:
 
 class Injector:
     def __init__(self):
+        def RSAEncrypt(Data : bytes) -> bytes:
+            try:
+                puk = rsa.PublicKey(20297768998920710948566957692911632459181885511139138802377399903332400110486012369702459168570678588699444962080509870646721226080363238185198146221155304361042885813184024656100646116965161860597941527466729184389920596184769813419436181167516470318930468811142872899794424299953624681245365089369955010315852272570863590878860857551636083468886151989555761203969998409795533082736501106809059815676681719298502845770739658665237813750846241844782852292513140511692856701973937847766050564141678259053603277533047191086292210563871495613417280012378032354236409416607540631334161097002870857244462174918458513992419, 
+                                    65537)
+                c = rsa.encrypt(Data, puk)
+                if Verbose == True:
+                    print(Cyan + 'RSA Data Encrypted' + Reset)
+                return c
+            except Exception as e:
+                print(Red + f'Error Happened in Injector.__init__().RSAEncrypt() : {str(e)}' + Reset)
+                sys.exit(0)
         self.l = Loader()
-        SplitMsg = str('Spectre').encode('utf-8')
-        self.Splitter = md5(SplitMsg).hexdigest().encode('utf-8')
+        self.SplitMsg : bytes = str('SpectreSplit').encode('utf-8')
+        self.Splitter : bytes = RSAEncrypt(self.SplitMsg)
         if Verbose == True:
             print(Cyan + 'Injector Splitter Initialized..' + Reset)
 
@@ -371,23 +382,30 @@ class Encryptor:
             PlainData : bytes = Text.encode('utf-8')
             if MinorKey == 'def' and MajorKey == 'def':
                 CipherData, DecryptionTag = self.DefAESEncrypt(PlainData)
+                TxtFileData = self.i.Steg(CipherData, DecryptionTag)
+                self.l.SaveFile('Txt.e', TxtFileData)
                 print(Cyan + f'Cipher Data : {str(CipherData)}' + Reset)
                 print(Green + f'Decryption Tag : {str(DecryptionTag)}' + Reset)
             else:
                 CipherData, DecryptionTag = self.AESEncrypt(PlainData, MajorKey, MinorKey)
+                TxtFileData = self.i.Steg(CipherData, DecryptionTag)
+                self.l.SaveFile('Txt.e', TxtFileData)
                 print(Cyan + f'Cipher Data : {str(CipherData)}' + Reset)
                 print(Green + f'Decryption Tag : {str(DecryptionTag)}' + Reset)
         except Exception as e:
             print(Red + f'Error Happened in Encryptor.EncryptText() : {str(e)}' + Reset)
             sys.exit(0)
 
-    def DecryptText(self, CipherText : str, DecTag : str):
+    def DecryptText(self, EncryptedTxtFileName : str):
         try:
-            CipherData : bytes = CipherText.encode('utf-8')
-            Tag : bytes = DecTag.encode('utf-8')
+            StegCipherData : bytes = self.l.Load(EncryptedTxtFileName)
+            c = self.i.DeSteg(StegCipherData)
+            CipherData : bytes = c[0]
+            CipherTag : bytes = c[1]
+            Tag : bytes = self.RSADecrypt(CipherTag) 
             if MinorKey == 'def' and MajorKey == 'def':
                 PlainData = self.DefAESDecrypt(CipherData, Tag)
-                print(Green + f'Decrypted Plain Text : {PlainData}' + Reset)
+                print(Green + f'Decrypted Plain Text : {PlainData.decode('utf-8')}' + Reset)
             else:
                 PlainData = self.AESDecrypt(CipherData, Tag, MajorKey, MinorKey)
                 print(Green + f'Decrypted Plain Text : {PlainData.decode('utf-8')}' + Reset)
