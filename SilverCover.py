@@ -6,6 +6,7 @@ from colorama import *
 from argparse import *
 from hashlib import *
 from random import *
+from base64 import *
 
 class Loader:
     def __init__(self):
@@ -167,9 +168,10 @@ class Injector:
                 sys.exit(0)
         self.l = Loader()
         self.SplitMsg : bytes = str('SpectreSplit').encode('utf-8')
-        self.Splitter : bytes = RSAEncrypt(self.SplitMsg)
+        self.Splitter : bytes = b64encode(self.SplitMsg)
         if Verbose == True:
             print(Cyan + 'Injector Splitter Initialized..' + Reset)
+            print(Cyan + f'64 encoded Splitter : {self.Splitter}' + Reset)
 
     def Steg(self, Data1 : bytes, Data2 : bytes) -> bytes:
         try:
