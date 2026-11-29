@@ -493,7 +493,7 @@ if __name__ == '__main__':
     p.add_argument('-f', type=str, metavar='File Name Injected Into Steg')
     p.add_argument('-ds', type=str, metavar='File Name Used For DeSteg')
     p.add_argument('-gmnk', type=str, metavar='Generate Random Minor Key') #For The User To Generate Their Own Unique Minor Key Away From The Default Minor Key List ('def')
-    p.add_argument('-gmjk', type=str, metavar='Generate Random Major Key') #For The User To Generate Their Own Unique Major Key Away From The Default List ('def')
+    p.add_argument('-gmjk', type=str, metavar='Generate Random Major Key') #For The User To Generate Their Own Unique Major Key Away From The Default Major Key List ('def')
     p.add_argument('-gmnkl', type=int, metavar='Generate Random Minor Key List') #In Case If The User Wanted To Change The Default Minor Key List ('def') With Another One With Their Own Count
     p.add_argument('-gmjkl', type=int, metavar='Generate Random Major Key List') #In Case If The User Wanted To Change The Default Major Key List ('def') With Another One With Their Own Count
     p.add_argument('-et', type=str, metavar='Encrypt Plain Text To Cipher Data')
