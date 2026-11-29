@@ -487,18 +487,17 @@ if __name__ == '__main__':
     p.add_argument('-v', type=str, metavar='Verbose')
     p.add_argument('-e', type=str, metavar='File Name To Be Encrypted')
     p.add_argument('-d', type=str, metavar='File Name To Be Decrypted')
-    p.add_argument('-mnk', type=str, metavar='AES Minor Key')
-    p.add_argument('-mjk', type=str, metavar='AES Major Key')
+    p.add_argument('-mnk', type=str, metavar='AES Minor Key') #The Minor Key Will Be Used For The Encryption/Decryption If The User Don't Know What To Write Just Type 'def'
+    p.add_argument('-mjk', type=str, metavar='AES Major Key') #The Major Key Will Be Used For The Encryption/Decryption If The User Don't Know What To Write Just Type 'def'
     p.add_argument('-s', type=str, metavar='File Name Used For Steg')
     p.add_argument('-f', type=str, metavar='File Name Injected Into Steg')
     p.add_argument('-ds', type=str, metavar='File Name Used For DeSteg')
-    p.add_argument('-gmnk', type=str, metavar='Generate Random Minor Key')
-    p.add_argument('-gmjk', type=str, metavar='Generate Random Major Key')
-    p.add_argument('-gmnkl', type=int, metavar='Generate Random Minor Key List')
-    p.add_argument('-gmjkl', type=int, metavar='Generate Random Major Key List')
+    p.add_argument('-gmnk', type=str, metavar='Generate Random Minor Key') #For The User To Generate Their Own Unique Minor Key Away From The Default Minor Key List ('def')
+    p.add_argument('-gmjk', type=str, metavar='Generate Random Major Key') #For The User To Generate Their Own Unique Major Key Away From The Default List ('def')
+    p.add_argument('-gmnkl', type=int, metavar='Generate Random Minor Key List') #In Case If The User Wanted To Change The Default Minor Key List ('def') With Another One With Their Own Count
+    p.add_argument('-gmjkl', type=int, metavar='Generate Random Major Key List') #In Case If The User Wanted To Change The Default Major Key List ('def') With Another One With Their Own Count
     p.add_argument('-et', type=str, metavar='Encrypt Plain Text To Cipher Data')
     p.add_argument('-dt', type=str, metavar='Decrypt Cipher Data File To Plain Text')
-    p.add_argument('-tag', type=str, metavar='Tag for Decryption')
     a = p.parse_args()
 
     EncFileName = str(a.e)
@@ -512,7 +511,6 @@ if __name__ == '__main__':
     GenerateMajorKeyList : int = a.gmjkl
     EncryptText = str(a.et)
     DecryptText = str(a.dt)
-    DecryptionTag = str(a.tag)
 
     Verbose : bool = True if str(a.v) in ['y', 'Y', 'yes', 'Yes', 'True', 'true'] and str(a.v) != None else False
     GenerateMinorKey : bool = True if str(a.gmnk) in ['y', 'Y', 'yes', 'Yes', 'True', 'true'] and str(a.gmnk) != None else False
