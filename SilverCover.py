@@ -400,6 +400,9 @@ class Encryptor:
         try:
             StegCipherData : bytes = self.l.Load(EncryptedTxtFileName)
             c = self.i.DeSteg(StegCipherData)
+            if Verbose == True:
+                print(Cyan + f'Cipher Data : {str(c[0])}' + Reset)
+                print(Cyan + f'Cipher Tag : {str(c[1])}' + Reset)
             CipherData : bytes = c[0]
             CipherTag : bytes = c[1]
             Tag : bytes = self.RSADecrypt(CipherTag) 
@@ -471,9 +474,9 @@ class PlayGround:
             elif EncryptText not in [None, 'None', '']:
                 e = Encryptor()
                 e.EncryptText(EncryptText)
-            elif DecryptText not in [None, 'None', ''] and DecryptionTag not in [None, 'None', '']:
+            elif DecryptText not in [None, 'None', '']:
                 e = Encryptor()
-                e.DecryptText(DecryptText, DecryptionTag)
+                e.DecryptText(DecryptText)
         except Exception as e:
             print(Red + f'Error Happened in PlayGround.Home() : {str(e)}' + Reset)
             sys.exit(0)
@@ -502,7 +505,7 @@ if __name__ == '__main__':
     p.add_argument('-gmnkl', type=int, metavar='Generate Random Minor Key List')
     p.add_argument('-gmjkl', type=int, metavar='Generate Random Major Key List')
     p.add_argument('-et', type=str, metavar='Encrypt Plain Text To Cipher Data')
-    p.add_argument('-dt', type=str, metavar='Decrypt Cipher Data To Plain Text')
+    p.add_argument('-dt', type=str, metavar='Decrypt Cipher Data File To Plain Text')
     p.add_argument('-tag', type=str, metavar='Tag for Decryption')
     a = p.parse_args()
 
