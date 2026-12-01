@@ -156,7 +156,7 @@ class KeyGenerator:
 class Injector:
     def __init__(self):
         self.l = Loader()
-        self.SplitMsg : bytes = str('SpectreSplit').encode('utf-8')
+        self.SplitMsg : bytes = Splitter if Splitter not in [None, 'None', ''] else str('SpectreSplit').encode('utf-8')
         self.Splitter : bytes = b64encode(self.SplitMsg)
         if Verbose == True:
             print(Cyan + 'Injector Splitter Initialized..' + Reset)
@@ -509,6 +509,7 @@ if __name__ == '__main__':
     p.add_argument('-et', type=str, metavar='Encrypt Plain Text To Cipher Data')
     p.add_argument('-dt', type=str, metavar='Decrypt Cipher Data File To Plain Text')
     p.add_argument('-o', type=str, metavar='Output File Name')
+    p.add_argument('-splt', type=str, metavar='Splitter For Steg/DeSteg')
     a = p.parse_args()
 
     EncFileName = str(a.e)
@@ -523,7 +524,7 @@ if __name__ == '__main__':
     EncryptText = str(a.et)
     DecryptText = str(a.dt)
     OutputFileName = str(a.o)
-
+    Splitter : bytes = str(a.splt).encode('utf-8')
     Verbose : bool = True if str(a.v) in ['y', 'Y', 'yes', 'Yes', 'True', 'true'] and str(a.v) != None else False
     GenerateMinorKey : bool = True if str(a.gmnk) in ['y', 'Y', 'yes', 'Yes', 'True', 'true'] and str(a.gmnk) != None else False
     GenerateMajorKey : bool = True if str(a.gmjk) in ['y', 'Y', 'yes', 'Yes', 'True', 'true'] and str(a.gmjk) != None else False
