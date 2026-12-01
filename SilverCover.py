@@ -340,13 +340,18 @@ class Encryptor:
             print(Red + f'Error Happened in Encryptor.RSADecrypt() : {str(e)}' + Reset)
             sys.exit(0)
 
-    def EncryptFile(self, FileName):
+    def EncryptFile(self, FileName : str):
         try:
+            Tag : bytes = None
+            CipherFileData : bytes = None
             FileData = self.l.Load(FileName)
-            CipherFileData, Tag = self.AESEncrypt(FileData, MajorKey, MinorKey)
+            if MinorKey == 'def' and MajorKey == 'def':
+                CipherFileData, Tag = self.DefAESEncrypt(FileData)
+            else:
+                CipherFileData, Tag = self.AESEncrypt(FileData, MajorKey, MinorKey)
             CipherTag = self.RSAEncrypt(Tag)
             FinalData = self.i.Steg(CipherFileData, CipherTag)
-            NewFileName = FileName + '.e'
+            NewFileName = OutputFileName if OutputFileName not in [None, 'None', ''] else FileName + '.e'
             self.l.SaveFile(NewFileName, FinalData)
             if Verbose == True:
                 print(Cyan + f'File {FileName} Encrypted and Saved as {NewFileName}..' + Reset)
@@ -354,13 +359,17 @@ class Encryptor:
             print(Red + f'Error Happened in Encryptor.EncryptFile() : {str(e)}' + Reset)
             sys.exit(0)
 
-    def DecryptFile(self, FileName):
+    def DecryptFile(self, FileName : str):
         try:
+            FileData : bytes = None
             Data = self.l.Load(FileName)
             CipherFileData, CipherTag = self.i.DeSteg(Data)
             Tag = self.RSADecrypt(CipherTag)
-            FileData = self.AESDecrypt(CipherFileData, Tag, MajorKey, MinorKey)
-            NewFileName = FileName.replace('.e', '')
+            if MinorKey == 'def' and MajorKey == 'def':
+                FileData = self.DefAESDecrypt(CipherFileData, Tag)
+            else:
+                FileData = self.AESDecrypt(CipherFileData, Tag, MajorKey, MinorKey)
+            NewFileName = OutputFileName if OutputFileName not in [None, 'None', ''] else FileName.replace('.e', '')
             self.l.SaveFile(NewFileName, FileData)
             if Verbose == True:
                 print(Cyan + f'File {FileName} Decrypted and Saved as {NewFileName}..' + Reset)
@@ -381,7 +390,8 @@ class Encryptor:
             else:
                 CipherData, DecryptionTag = self.AESEncrypt(PlainData, MajorKey, MinorKey)
                 TxtFileData = self.i.Steg(CipherData, DecryptionTag)
-                self.l.SaveFile('Txt.e', TxtFileData)
+                EncryptedFileName = OutputFileName if OutputFileName not in [None, 'None', ''] else 'Txt.e'
+                self.l.SaveFile(EncryptedFileName, TxtFileData)
                 print(Cyan + f'Cipher Data : {str(CipherData)}' + Reset)
                 print(Green + f'Decryption Tag : {str(DecryptionTag)}' + Reset)
         except Exception as e:
@@ -498,6 +508,7 @@ if __name__ == '__main__':
     p.add_argument('-gmjkl', type=int, metavar='Generate Random Major Key List') #In Case If The User Wanted To Change The Default Major Key List ('def') With Another One With Their Own Count
     p.add_argument('-et', type=str, metavar='Encrypt Plain Text To Cipher Data')
     p.add_argument('-dt', type=str, metavar='Decrypt Cipher Data File To Plain Text')
+    p.add_argument('-o', type=str, metavar='Output File Name')
     a = p.parse_args()
 
     EncFileName = str(a.e)
@@ -511,6 +522,7 @@ if __name__ == '__main__':
     GenerateMajorKeyList : int = a.gmjkl
     EncryptText = str(a.et)
     DecryptText = str(a.dt)
+    OutputFileName = str(a.o)
 
     Verbose : bool = True if str(a.v) in ['y', 'Y', 'yes', 'Yes', 'True', 'true'] and str(a.v) != None else False
     GenerateMinorKey : bool = True if str(a.gmnk) in ['y', 'Y', 'yes', 'Yes', 'True', 'true'] and str(a.gmnk) != None else False
