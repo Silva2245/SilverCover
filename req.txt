@@ -2,3 +2,4 @@ pycryptodome
 rsa
 pyinstaller
 psutil
+PyPDF2
