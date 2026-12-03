@@ -3,3 +3,4 @@ rsa
 pyinstaller
 psutil
 PyPDF2
+Pillow
