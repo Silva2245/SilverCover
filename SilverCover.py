@@ -7,6 +7,7 @@ from argparse import *
 from hashlib import *
 from random import *
 from base64 import *
+from PyPDF2 import *
 
 class Loader:
     def __init__(self):
@@ -184,6 +185,8 @@ class Injector:
 
     def StegFile(self, StegFileName : str, InjectFileName : str):
         try:
+            if StegFileName.endswith('.pdf'):
+                pass
             StegFileData = self.l.Load(StegFileName)
             InjectFileData = self.l.Load(InjectFileName)
             FinalData = self.Steg(StegFileData, InjectFileData)
