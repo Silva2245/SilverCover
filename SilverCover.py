@@ -8,6 +8,7 @@ from hashlib import *
 from random import *
 from base64 import *
 from PyPDF2 import *
+from PIL import *
 
 class Loader:
     def __init__(self):
