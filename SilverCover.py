@@ -212,6 +212,20 @@ class Injector:
             print(Red + f'Error Happened in Injector.DeStegFile() : {str(e)}' + Reset)
             sys.exit(0)
 
+    def StegPhoto(self, StegPhotoFileName : str, InjectData : bytes):
+        try:
+            pass
+        except Exception as e:
+            print(Red + f'Error Happened in Injector.StegPhoto() : {str(e)}' + Reset)
+            sys.exit(0)
+
+    def DeStegPhoto(self, DeStegPhotoFileName : str):
+        try:
+            pass
+        except Exception as e:
+            print(Red + f'Error Happened in Injector.DeStegPhoto() : {str(e)}' + Reset)
+            sys.exit(0)
+
 class Encryptor:
     def __init__(self):
         try:
@@ -498,22 +512,22 @@ if __name__ == '__main__':
     Reset = Fore.RESET + Style.RESET_ALL
 
     p = ArgumentParser()
-    p.add_argument('-v', type=str, metavar='Verbose')
-    p.add_argument('-e', type=str, metavar='File Name To Be Encrypted')
-    p.add_argument('-d', type=str, metavar='File Name To Be Decrypted')
-    p.add_argument('-mnk', type=str, metavar='AES Minor Key') #The Minor Key Will Be Used For The Encryption/Decryption If The User Don't Know What To Write Just Type 'def'
-    p.add_argument('-mjk', type=str, metavar='AES Major Key') #The Major Key Will Be Used For The Encryption/Decryption If The User Don't Know What To Write Just Type 'def'
-    p.add_argument('-s', type=str, metavar='File Name Used For Steg')
-    p.add_argument('-f', type=str, metavar='File Name Injected Into Steg')
-    p.add_argument('-ds', type=str, metavar='File Name Used For DeSteg')
-    p.add_argument('-gmnk', type=str, metavar='Generate Random Minor Key') #For The User To Generate Their Own Unique Minor Key Away From The Default Minor Key List ('def')
-    p.add_argument('-gmjk', type=str, metavar='Generate Random Major Key') #For The User To Generate Their Own Unique Major Key Away From The Default Major Key List ('def')
-    p.add_argument('-gmnkl', type=int, metavar='Generate Random Minor Key List') #In Case If The User Wanted To Change The Default Minor Key List ('def') With Another One With Their Own Count
-    p.add_argument('-gmjkl', type=int, metavar='Generate Random Major Key List') #In Case If The User Wanted To Change The Default Major Key List ('def') With Another One With Their Own Count
-    p.add_argument('-et', type=str, metavar='Encrypt Plain Text To Cipher Data')
-    p.add_argument('-dt', type=str, metavar='Decrypt Cipher Data File To Plain Text')
-    p.add_argument('-o', type=str, metavar='Output File Name')
-    p.add_argument('-splt', type=str, metavar='Splitter For Steg/DeSteg')
+    p.add_argument('-v', action='store_true', help='Verbose')
+    p.add_argument('-e', type=str, help='File Name To Be Encrypted')
+    p.add_argument('-d', type=str, help='File Name To Be Decrypted')
+    p.add_argument('-mnk', type=str, help='AES Minor Key') #The Minor Key Will Be Used For The Encryption/Decryption If The User Don't Know What To Write Just Type 'def'
+    p.add_argument('-mjk', type=str, help='AES Major Key') #The Major Key Will Be Used For The Encryption/Decryption If The User Don't Know What To Write Just Type 'def'
+    p.add_argument('-s', type=str, help='File Name Used For Steg')
+    p.add_argument('-f', type=str, help='File Name Injected Into Steg')
+    p.add_argument('-ds', type=str, help='File Name Used For DeSteg')
+    p.add_argument('-gmnk', action='store_true', help='Generate Random Minor Key') #For The User To Generate Their Own Unique Minor Key Away From The Default Minor Key List ('def')
+    p.add_argument('-gmjk', action='store_true', help='Generate Random Major Key') #For The User To Generate Their Own Unique Major Key Away From The Default Major Key List ('def')
+    p.add_argument('-gmnkl', type=int, help='Generate Random Minor Key List') #In Case If The User Wanted To Change The Default Minor Key List ('def') With Another One With Their Own Count
+    p.add_argument('-gmjkl', type=int, help='Generate Random Major Key List') #In Case If The User Wanted To Change The Default Major Key List ('def') With Another One With Their Own Count
+    p.add_argument('-et', type=str, help='Encrypt Plain Text To Cipher Data')
+    p.add_argument('-dt', type=str, help='Decrypt Cipher Data File To Plain Text')
+    p.add_argument('-o', type=str, help='Output File Name')
+    p.add_argument('-splt', type=str, help='Splitter For Steg/DeSteg')
     a = p.parse_args()
 
     EncFileName = str(a.e)
@@ -529,9 +543,9 @@ if __name__ == '__main__':
     DecryptText = str(a.dt)
     OutputFileName = str(a.o)
     Splitter : bytes = str(a.splt).encode('utf-8')
-    Verbose : bool = True if str(a.v) in ['y', 'Y', 'yes', 'Yes', 'True', 'true'] and str(a.v) != None else False
-    GenerateMinorKey : bool = True if str(a.gmnk) in ['y', 'Y', 'yes', 'Yes', 'True', 'true'] and str(a.gmnk) != None else False
-    GenerateMajorKey : bool = True if str(a.gmjk) in ['y', 'Y', 'yes', 'Yes', 'True', 'true'] and str(a.gmjk) != None else False
+    Verbose : bool = bool(a.v)
+    GenerateMinorKey : bool = bool(a.gmnk)
+    GenerateMajorKey : bool = bool(a.gmjk)
 
     pg = PlayGround()
     pg.Home()
