@@ -155,6 +155,19 @@ class KeyGenerator:
             print(Red + f'Error Happened in KeyGenerator.GenerateRandomMajorKeyList() : {str(e)}' + Reset)
             sys.exit(0)
 
+    def GenerateSplitter(self, DigitCount : int) -> str:
+        try:
+            s : str = ''
+            for x in range(DigitCount):
+                c = choice(self.al)
+                s = s+c
+                if Verbose == True:
+                    print(Cyan + f'Splitter : {s}' + Reset)
+            return s          
+        except Exception as e:
+            print(Red + f'Error Happened in Injector.GenerateSplitter() : {str(e)}' + Reset)
+            sys.exit(0)
+
 class Injector:
     def __init__(self):
         self.l = Loader()
@@ -497,6 +510,10 @@ class PlayGround:
             elif DecryptText not in [None, 'None', '']:
                 e = Encryptor()
                 e.DecryptText(DecryptText)
+            elif GenerateSplitter not in [None, 'None', ''] and GenerateSplitter != 0:
+                kg = KeyGenerator()
+                Split : str = kg.GenerateSplitter(GenerateSplitter)
+                print(Green + f'Generated Splitter : {Split}' + Reset)
         except Exception as e:
             print(Red + f'Error Happened in PlayGround.Home() : {str(e)}' + Reset)
             sys.exit(0)
@@ -528,6 +545,8 @@ if __name__ == '__main__':
     p.add_argument('-dt', type=str, help='Decrypt Cipher Data File To Plain Text')
     p.add_argument('-o', type=str, help='Output File Name')
     p.add_argument('-splt', type=str, help='Splitter For Steg/DeSteg')
+    p.add_argument('-gsplit', type=int, help='Generate Random Splitter For Steg/DeSteg') #For The User To Generate Their Own Unique Minor Key Away From The Default Splitter List ('def')
+    #p.add_argument('-gsplitl', type)
     a = p.parse_args()
 
     EncFileName = str(a.e)
@@ -546,6 +565,7 @@ if __name__ == '__main__':
     Verbose : bool = bool(a.v)
     GenerateMinorKey : bool = bool(a.gmnk)
     GenerateMajorKey : bool = bool(a.gmjk)
+    GenerateSplitter : int = a.gsplit
 
     pg = PlayGround()
     pg.Home()
