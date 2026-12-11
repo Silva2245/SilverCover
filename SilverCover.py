@@ -165,14 +165,36 @@ class KeyGenerator:
                     print(Cyan + f'Splitter : {s}' + Reset)
             return s          
         except Exception as e:
-            print(Red + f'Error Happened in Injector.GenerateSplitter() : {str(e)}' + Reset)
+            print(Red + f'Error Happened in KeyGenerator.GenerateSplitter() : {str(e)}' + Reset)
+            sys.exit(0)
+
+    def GenerateRandomSplitterList(self, Count : int, digitcount : int) -> list[str]:
+        try:
+            l : list[str] = []
+            for x in range(Count):
+                s : str = self.GenerateSplitter(digitcount)
+                l.append(s)
+                if Verbose == True:
+                    print(Cyan + f'The Splitter {s} Was Added To The Splitter List' + Reset)
+            return l
+        except Exception as e:
+            print(Red + f'Error Happened in KeyGenerator.GenerateRandomSplitterList() : {str(e)}' + Reset)
             sys.exit(0)
 
 class Injector:
     def __init__(self):
         self.l = Loader()
-        self.SplitMsg : bytes = Splitter if Splitter not in [None, 'None', ''] else str('SpectreSplit').encode('utf-8')
-        self.Splitter : bytes = b64encode(self.SplitMsg)
+        self.SplitList : list[str] = ['/lC9wZxD`yTN"DYy@KxMBw*g??sN@KpmKEK_BC$|', '}?RJy3b{]>W-su+UfRga(Ce40TWqsu!.j.{5O(XE', 'kJPX`7bazV:>S.K1ggC:"T>>mg{fu(rR*VR_fXp~', 
+                                      'l6{6?m#C;UOLcf[JsFUc3tOwN!b7R@sy^;Bp=hO9', 'e9#0LNR_6SK<0GeIl!1M*H_<R?-XL6X,5yC`;M25', 'R=htG2^XB;GP@hcM5<3UJ;<lQuG9+72]d7U/|qDf', 
+                                      'r:+H0Q&X`Tj/O6m&2_~Cag]e:,QyDJhGm~[Bj"Oh', 'mhROUQ7UZVF;=[[&fgWJ3QnlGd#!Thmn!`,=qrno', 'w/=P#-qL4_EfhjIj,9_-!*:,u{a}&cyzsfB}VwBa', 
+                                      'hy($VK&BjbD=,jQ$Q]*V+,?O,7[9TT`]U+yJW(Bd', '-YUqn6kRBvH$gM_-xoe>5>Th4wN.czg-p;,>P-w!', 'o}"Gc+{-SAhUQwkktU*$0"a&zSv?p[]?0Lo>d?MS', 
+                                      'Dr{xwRs/>cOLQimVYG{jNfi"Q#}<mxXKt({USOHc', 'gk3D0Xp<+YwML|0i}qEyKfR$i+N;i|O/IUzejnR1', '*^|5LQWB#nd4qT)0Otv"S+Hw0bUyk;!v=zWf]*nL', 
+                                      'R"Igk]yaq1G+)WRSc-Iq[O~c!:y]FEhW/s>8=<Ab', 'hdK~1kj!lnm:5BnBI9S;tjX:;3af})]xm!MoC^ZS', 'qs4LmK?!IE6UWPHU5L]-*^+pJ!1_XcWNKA>gIcDl', 
+                                      'uIuYU6Ktp5ywEUigQvXX>*$uJbTD~bD*mg2h<_!3', '-`XpST*&ui~7+Ix]2VW^|p_.z}7L#z!#XN$CdF;,', ')zOq+7i)ZgupX[4p^a?"0&jn3!,>idAF*~/A|zE^', 
+                                      '$G3:lj12ILgs&{T7NYl82lbMp>==DGqu,sAdSNHg', '{EJtq^+-zLBsW^p"4FOP6"-5?~ENfXorx<mO1s[.', 'qBYz/LiKUGA?x2&"mH~?j&5})jo+:6K!(oXBQg]T', 
+                                      '@lZYY9XYZy=`+$}Yy4(axC?Q4YnCW4pdzK<H_d]Q', 'y,G;&9K]9l|xZtQ7wt&zPpT[D![uykBdY_8<>&?z', '=ti5,K/YF]t^nzX={~KT(B6G(:>ra*yq*EG`+.*v', 
+                                      '}3a>X/BV25v1Cec8Rd;ek}(BI~8M|ZH";i,lZPY*', '[=]V<8wsFD="Tq1ySG.;CfA|6{FAh:N`nKQ5;w}i', 'g9}K4nXQ#V0FUv.5{xb}P*i1fXs5>|0"/{TJdr_l']
+        self.Splitter : list[bytes] = [b64encode(str(x).encode('utf-8')) for x in self.SplitList]
         if Verbose == True:
             print(Cyan + 'Injector Splitter Initialized..' + Reset)
             print(Cyan + f'64 encoded Splitter : {self.Splitter}' + Reset)
@@ -514,6 +536,10 @@ class PlayGround:
                 kg = KeyGenerator()
                 Split : str = kg.GenerateSplitter(GenerateSplitter)
                 print(Green + f'Generated Splitter : {Split}' + Reset)
+            elif ZeroCount == False and NoneBool == False:
+                kg = KeyGenerator()
+                SplitterList : list[str] = kg.GenerateRandomSplitterList(GenerateSplitterList, DigitCount)
+                print(str(SplitterList))
         except Exception as e:
             print(Red + f'Error Happened in PlayGround.Home() : {str(e)}' + Reset)
             sys.exit(0)
@@ -546,7 +572,8 @@ if __name__ == '__main__':
     p.add_argument('-o', type=str, help='Output File Name')
     p.add_argument('-splt', type=str, help='Splitter For Steg/DeSteg')
     p.add_argument('-gsplit', type=int, help='Generate Random Splitter For Steg/DeSteg') #For The User To Generate Their Own Unique Minor Key Away From The Default Splitter List ('def')
-    #p.add_argument('-gsplitl', type)
+    p.add_argument('-gsplitl', type=int, help='Generate Random Splitter List For Steg/DeSteg') #In Case If The User Wanted To Change The Default Splitter List ('def') With Another One With Their Own Count
+    p.add_argument('-dc', type=int, help='Digit Count For Each Splitter In The Splitter List For Steg/DeSteg') #In Case If The User Wanted To Change The Default Splitter List ('def') With Another One With Their Own Count
     a = p.parse_args()
 
     EncFileName = str(a.e)
@@ -566,6 +593,11 @@ if __name__ == '__main__':
     GenerateMinorKey : bool = bool(a.gmnk)
     GenerateMajorKey : bool = bool(a.gmjk)
     GenerateSplitter : int = a.gsplit
+    GenerateSplitterList : int = a.gsplitl
+    DigitCount : int = a.dc
+
+    ZeroCount : bool = True if GenerateSplitterList == 0 and DigitCount == 0 else False
+    NoneBool : bool = True if GenerateSplitterList in [None, 'None', ''] and DigitCount in [None, 'None', ''] else False
 
     pg = PlayGround()
     pg.Home()
