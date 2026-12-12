@@ -199,9 +199,10 @@ class Injector:
             print(Cyan + 'Injector Splitter Initialized..' + Reset)
             print(Cyan + f'64 encoded Splitter : {self.Splitter}' + Reset)
 
-    def Steg(self, Data1 : bytes, Data2 : bytes) -> bytes:
+    def Steg(self, Data1 : bytes, Data2 : bytes, splitter : str) -> bytes:
         try:
-            nd = Data1 + Splitter + Data2
+            split : bytes = b64encode(splitter.encode('utf-8'))
+            nd = Data1 + split + Data2
             if Verbose == True:
                 print(Cyan + 'Data Injected Using Steg..' + Reset)
             return nd
@@ -209,9 +210,10 @@ class Injector:
             print(Red + f'Error Happened in Injector.Steg() : {str(e)}' + Reset)
             sys.exit(0)
 
-    def DeSteg(self, Data : bytes) -> tuple[bytes]:
+    def DeSteg(self, Data : bytes, splitter : str) -> tuple[bytes]:
         try:
-            sd : tuple[bytes]= Data.split(Splitter)
+            splitt : bytes = b64encode(splitter.encode('utf-8'))
+            sd : tuple[bytes]= Data.split(splitt)
             if Verbose == True:
                 print(Cyan + 'Data Extracted Using DeSteg..' + Reset)
             return sd
@@ -235,20 +237,32 @@ class Injector:
 
     def DefDeSteg(self, Data : bytes) -> tuple[bytes]:
         try:
-            pass
+            sd : tuple[bytes] = None
+            for split in self.SplitList:
+                if Verbose == True:
+                    print(Cyan + f'Trying Splitter : {str(split)}' + Reset)
+                splitter : bytes = b64encode(str(split).encode('utf-8'))
+                try:
+                    sd = Data.split(splitter)
+                    if Verbose == True:
+                        print(Cyan + f'Data Extracted Using Defualt DeSteg with Splitter : {str(split)}' + Reset)
+                except Exception as e:
+                    continue
+            return sd
         except Exception as e:
             print(Red + f'Error Happened in Injector.DefDeSteg() : {str(e)}' + Reset)
             sys.exit(0)
 
     def StegFile(self, StegFileName : str, InjectFileName : str):
         try:
-            if StegFileName.endswith('.pdf'):
+            if Splitter == 'def':
                 pass
-            StegFileData = self.l.Load(StegFileName)
-            InjectFileData = self.l.Load(InjectFileName)
-            FinalData = self.Steg(StegFileData, InjectFileData)
-            NewFileName = StegFileName + '.s'
-            self.l.SaveFile(NewFileName, FinalData)
+            else:
+                StegFileData = self.l.Load(StegFileName)
+                InjectFileData = self.l.Load(InjectFileName)
+                FinalData = self.Steg(StegFileData, InjectFileData)
+                NewFileName = StegFileName + '.s' if OutputFileName in [None, 'None', ''] else OutputFileName
+                self.l.SaveFile(NewFileName, FinalData)
             if Verbose == True:
                 print(Cyan + f'File {InjectFileName} Injected into {StegFileName} and Saved as {NewFileName}..' + Reset)
         except Exception as e:
