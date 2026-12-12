@@ -201,7 +201,7 @@ class Injector:
 
     def Steg(self, Data1 : bytes, Data2 : bytes) -> bytes:
         try:
-            nd = Data1 + self.Splitter + Data2
+            nd = Data1 + Splitter + Data2
             if Verbose == True:
                 print(Cyan + 'Data Injected Using Steg..' + Reset)
             return nd
@@ -211,12 +211,33 @@ class Injector:
 
     def DeSteg(self, Data : bytes) -> tuple[bytes]:
         try:
-            sd : tuple[bytes]= Data.split(self.Splitter)
+            sd : tuple[bytes]= Data.split(Splitter)
             if Verbose == True:
                 print(Cyan + 'Data Extracted Using DeSteg..' + Reset)
             return sd
         except Exception as e:
             print(Red + f'Error Happened in Injector.DeSteg() : {str(e)}' + Reset)
+            sys.exit(0)
+
+    def DefSteg(self, Data1 : bytes, Data2 : bytes) -> bytes:
+        try:
+            split : str = choice(self.SplitList)
+            if Verbose == True:
+                print(Cyan + f'Splitter Chosen : {split}' + Reset)
+            splitter : bytes = b64encode(split.encode('utf-8'))
+            nd = Data1 + splitter + Data2
+            if Verbose == True:
+                print(Cyan + 'Data Injected Using Defualt Steg..' + Reset)
+            return nd
+        except Exception as e:
+            print(Red + f'Error Happened in Injector.DefSteg() : {str(e)}' + Reset)
+            sys.exit(0)
+
+    def DefDeSteg(self, Data : bytes) -> tuple[bytes]:
+        try:
+            pass
+        except Exception as e:
+            print(Red + f'Error Happened in Injector.DefDeSteg() : {str(e)}' + Reset)
             sys.exit(0)
 
     def StegFile(self, StegFileName : str, InjectFileName : str):
@@ -588,7 +609,7 @@ if __name__ == '__main__':
     EncryptText = str(a.et)
     DecryptText = str(a.dt)
     OutputFileName = str(a.o)
-    Splitter : bytes = str(a.splt).encode('utf-8')
+    Splitter : str = a.splt
     Verbose : bool = bool(a.v)
     GenerateMinorKey : bool = bool(a.gmnk)
     GenerateMajorKey : bool = bool(a.gmjk)
