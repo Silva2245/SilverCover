@@ -260,7 +260,7 @@ class Injector:
             else:
                 StegFileData = self.l.Load(StegFileName)
                 InjectFileData = self.l.Load(InjectFileName)
-                FinalData = self.Steg(StegFileData, InjectFileData)
+                FinalData = self.Steg(StegFileData, InjectFileData, Splitter)
                 NewFileName = StegFileName + '.s' if OutputFileName in [None, 'None', ''] else OutputFileName
                 self.l.SaveFile(NewFileName, FinalData)
             if Verbose == True:
@@ -271,11 +271,14 @@ class Injector:
 
     def DeStegFile(self, DeStegFileName : str):
         try:
-            StegFileData = self.l.Load(DeStegFileName)
-            FileData, StegData = self.DeSteg(StegFileData)
-            NewFileName = DeStegFileName.replace('.s', '')
-            self.l.SaveFile(NewFileName, FileData)
-            self.l.SaveFile('StegData', StegData)
+            if Splitter == 'def':
+                pass
+            else:
+                StegFileData = self.l.Load(DeStegFileName)
+                FileData, StegData = self.DeSteg(StegFileData, Splitter)
+                NewFileName = DeStegFileName.replace('.s', '') if OutputFileName in [None, 'None', ''] else OutputFileName
+                self.l.SaveFile(NewFileName, FileData)
+                self.l.SaveFile('StegData', StegData)
             if Verbose == True:
                 print(Cyan + f'File {DeStegFileName} DeStegged and Saved as {NewFileName} and StegData..' + Reset)
         except Exception as e:
