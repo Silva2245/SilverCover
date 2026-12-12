@@ -440,13 +440,17 @@ class Encryptor:
         try:
             Tag : bytes = None
             CipherFileData : bytes = None
+            FinalData : bytes = None
             FileData = self.l.Load(FileName)
             if MinorKey == 'def' and MajorKey == 'def':
                 CipherFileData, Tag = self.DefAESEncrypt(FileData)
             else:
                 CipherFileData, Tag = self.AESEncrypt(FileData, MajorKey, MinorKey)
             CipherTag = self.RSAEncrypt(Tag)
-            FinalData = self.i.Steg(CipherFileData, CipherTag)
+            if Splitter == 'def':
+                FinalData = self.i.DefSteg(CipherFileData, CipherTag)
+            else:
+                FinalData = self.i.Steg(CipherFileData, CipherTag, Splitter)
             NewFileName = OutputFileName if OutputFileName not in [None, 'None', ''] else FileName + '.e'
             self.l.SaveFile(NewFileName, FinalData)
             if Verbose == True:
@@ -458,8 +462,13 @@ class Encryptor:
     def DecryptFile(self, FileName : str):
         try:
             FileData : bytes = None
+            CipherFileData : bytes = None
+            CipherTag : bytes = None
             Data = self.l.Load(FileName)
-            CipherFileData, CipherTag = self.i.DeSteg(Data)
+            if Splitter == 'def':
+                CipherFileData, CipherTag = self.i.DefDeSteg(Data)
+            else:
+                CipherFileData, CipherTag = self.i.DeSteg(Data, Splitter)
             Tag = self.RSADecrypt(CipherTag)
             if MinorKey == 'def' and MajorKey == 'def':
                 FileData = self.DefAESDecrypt(CipherFileData, Tag)
