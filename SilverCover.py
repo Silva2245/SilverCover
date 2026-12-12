@@ -255,14 +255,15 @@ class Injector:
 
     def StegFile(self, StegFileName : str, InjectFileName : str):
         try:
+            StegFileData = self.l.Load(StegFileName)
+            InjectFileData = self.l.Load(InjectFileName)
+            FinalData : bytes = None
             if Splitter == 'def':
-                pass
+                FinalData = self.DefSteg(StegFileData, InjectFileData)
             else:
-                StegFileData = self.l.Load(StegFileName)
-                InjectFileData = self.l.Load(InjectFileName)
                 FinalData = self.Steg(StegFileData, InjectFileData, Splitter)
-                NewFileName = StegFileName + '.s' if OutputFileName in [None, 'None', ''] else OutputFileName
-                self.l.SaveFile(NewFileName, FinalData)
+            NewFileName = StegFileName + '.s' if OutputFileName in [None, 'None', ''] else OutputFileName
+            self.l.SaveFile(NewFileName, FinalData)
             if Verbose == True:
                 print(Cyan + f'File {InjectFileName} Injected into {StegFileName} and Saved as {NewFileName}..' + Reset)
         except Exception as e:
@@ -271,14 +272,16 @@ class Injector:
 
     def DeStegFile(self, DeStegFileName : str):
         try:
+            StegFileData = self.l.Load(DeStegFileName)
+            FileData : bytes = None
+            StegData : bytes = None
             if Splitter == 'def':
-                pass
+                FileData, StegData = self.DefDeSteg(StegFileData)
             else:
-                StegFileData = self.l.Load(DeStegFileName)
                 FileData, StegData = self.DeSteg(StegFileData, Splitter)
-                NewFileName = DeStegFileName.replace('.s', '') if OutputFileName in [None, 'None', ''] else OutputFileName
-                self.l.SaveFile(NewFileName, FileData)
-                self.l.SaveFile('StegData', StegData)
+            NewFileName = DeStegFileName.replace('.s', '') if OutputFileName in [None, 'None', ''] else OutputFileName
+            self.l.SaveFile(NewFileName, FileData)
+            self.l.SaveFile('StegData', StegData)
             if Verbose == True:
                 print(Cyan + f'File {DeStegFileName} DeStegged and Saved as {NewFileName} and StegData..' + Reset)
         except Exception as e:
