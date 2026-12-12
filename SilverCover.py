@@ -197,7 +197,6 @@ class Injector:
         self.Splitter : list[bytes] = [b64encode(str(x).encode('utf-8')) for x in self.SplitList]
         if Verbose == True:
             print(Cyan + 'Injector Splitter Initialized..' + Reset)
-            print(Cyan + f'64 encoded Splitter : {self.Splitter}' + Reset)
 
     def Steg(self, Data1 : bytes, Data2 : bytes, splitter : str) -> bytes:
         try:
@@ -244,8 +243,11 @@ class Injector:
                 splitter : bytes = b64encode(str(split).encode('utf-8'))
                 try:
                     sd = Data.split(splitter)
+                    if len(sd) != 2:
+                        continue
                     if Verbose == True:
                         print(Cyan + f'Data Extracted Using Defualt DeSteg with Splitter : {str(split)}' + Reset)
+                    break
                 except Exception as e:
                     continue
             return sd
